@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English for Python — Learn IT English through real documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { background: #fbfbff; }
+
+    /* ---------- Landing shell ---------- */
+    .lp { overflow-x: hidden; }
+    .lp-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Top bar ---------- */
+    .lp-nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+      background: rgba(251,251,255,0.8);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+    }
+    .lp-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--color-text); }
+    .lp-brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--gradient-brand); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 6px 16px rgba(124,58,237,0.32);
+    }
+    .lp-brand span { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lp-nav-links { display: flex; align-items: center; gap: 28px; }
+    .lp-nav-links a { color: var(--color-text-muted); font-weight: 500; font-size: 14px; }
+    .lp-nav-links a:hover { color: var(--color-primary); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .lp-hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px;
+      align-items: center; padding: 64px 0 80px;
+    }
+    .lp-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 9999px;
+      background: var(--color-primary-light); color: var(--color-primary);
+      font-weight: 600; font-size: 13px; margin-bottom: 22px;
+    }
+    .lp-hero h1 {
+      font-size: 56px; line-height: 1.05; font-weight: 900;
+      letter-spacing: -0.02em; margin-bottom: 22px;
+    }
+    .lp-hero h1 .grad { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lp-hero p.sub { font-size: 18px; line-height: 1.65; color: var(--color-text-muted); margin-bottom: 32px; max-width: 540px; }
+    .lp-hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .lp-btn-lg { padding: 14px 28px; font-size: 16px; font-weight: 700; border-radius: 12px; }
+    .lp-stats { display: flex; gap: 34px; margin-top: 44px; }
+    .lp-stat-n { font-size: 30px; font-weight: 800; color: var(--color-text); }
+    .lp-stat-l { font-size: 13px; color: var(--color-text-muted); }
+
+    /* Hero visual — mock lesson card */
+    .lp-hero-visual { position: relative; }
+    .lp-mock {
+      background: #fff; border: 1px solid var(--color-border-soft);
+      border-radius: 20px; box-shadow: 0 30px 60px rgba(60,60,120,0.18);
+      overflow: hidden;
+    }
+    .lp-mock-bar { display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--color-border-soft); background: #f7f8fd; }
+    .lp-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .lp-mock-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .lp-mock-doc { padding: 18px; border-right: 1px solid var(--color-border-soft); font-size: 12.5px; line-height: 1.7; color: #3a4051; }
+    .lp-mock-doc code { background: #eef0ff; color: #5b5bf5; padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
+    .lp-mock-doc .hl { background: #fff3bf; border-radius: 3px; padding: 0 2px; cursor: help; }
+    .lp-mock-task { padding: 18px; }
+    .lp-mock-tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-primary); background: var(--color-primary-light); padding: 3px 9px; border-radius: 9999px; margin-bottom: 12px; }
+    .lp-mock-q { font-size: 13px; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+    .lp-mock-opt { font-size: 12.5px; padding: 9px 12px; border: 1.5px solid var(--color-border); border-radius: 9px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+    .lp-mock-opt.correct { border-color: var(--color-success); background: var(--color-success-bg); color: var(--color-success); font-weight: 600; }
+    .lp-float {
+      position: absolute; background: #fff; border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 16px 32px rgba(60,60,120,0.16); display: flex; gap: 10px; align-items: center;
+      font-size: 13px; font-weight: 600;
+    }
+    .lp-float.xp { top: -22px; right: -16px; }
+    .lp-float.streak { bottom: -22px; left: -18px; }
+    .lp-float-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+    /* ---------- Sections ---------- */
+    .lp-section { padding: 72px 0; }
+    .lp-section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .lp-section-head .kicker { color: var(--color-primary); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+    .lp-section-head h2 { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 14px; }
+    .lp-section-head p { font-size: 17px; color: var(--color-text-muted); line-height: 1.6; }
+
+    .lp-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .lp-feature {
+      background: #fff; border: 1px solid var(--color-border-soft); border-radius: 18px;
+      padding: 28px; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .lp-feature:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .lp-feature-ico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 18px; }
+    .lp-feature h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .lp-feature p { font-size: 14.5px; color: var(--color-text-muted); line-height: 1.6; }
+
+    .ico-indigo { background: #e8e8ff; } .ico-violet { background: #f3ecff; }
+    .ico-pink { background: #ffe6f2; } .ico-green { background: #d9fbe7; }
+    .ico-amber { background: #fff4d6; } .ico-cyan { background: #d6f7f4; }
+
+    /* How it works */
+    .lp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .lp-step { position: relative; padding: 28px; border-radius: 18px; background: var(--gradient-soft); }
+    .lp-step-n { width: 40px; height: 40px; border-radius: 12px; background: var(--gradient-brand-2); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 6px 14px rgba(91,91,245,0.3); }
+    .lp-step h3 { font-size: 17px; margin-bottom: 8px; }
+    .lp-step p { font-size: 14px; color: var(--color-text-muted); line-height: 1.6; }
+
+    /* Modules strip */
+    .lp-modules { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .lp-mod-chip {
+      display: flex; align-items: center; gap: 9px;
+      padding: 12px 18px; border-radius: 14px; background: #fff;
+      border: 1px solid var(--color-border-soft); font-weight: 600; font-size: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .lp-mod-chip .e { font-size: 20px; }
+
+    /* ---------- Auth card ---------- */
+    .auth-modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 34px; height: 34px; border-radius: 9px;
+      border: none; background: var(--color-surface-alt); color: var(--color-text-muted);
+      font-size: 15px; cursor: pointer; transition: all .15s ease; z-index: 2;
+    }
+    .auth-modal-close:hover { background: var(--color-danger-bg); color: var(--color-danger); }
+    .lp-auth-card {
+      background: #fff; border: 1px solid var(--color-border-soft);
+      border-radius: 22px; box-shadow: 0 24px 60px rgba(60,60,120,0.14);
+      padding: 34px;
+    }
+    .lp-auth-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .lp-auth-card .subtitle { color: var(--color-text-muted); font-size: 14px; margin-bottom: 22px; }
+
+    .role-toggle { display: flex; gap: 8px; background: var(--color-surface-alt); padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+    .role-toggle-btn {
+      flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer;
+      border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--color-text-muted);
+      font-family: var(--font-sans); transition: all .15s ease;
+    }
+    .role-toggle-btn.active { background: #fff; color: var(--color-primary); box-shadow: var(--shadow-sm); }
+
+    .demo-section { margin-bottom: 18px; }
+    .demo-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-light); margin-bottom: 10px; }
+    .demo-accounts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .demo-account-btn {
+      display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+      padding: 11px 14px; border: 1px solid var(--color-border); border-radius: 11px;
+      background: #fff; cursor: pointer; transition: all .15s ease; font-family: var(--font-sans);
+    }
+    .demo-account-btn:hover { border-color: var(--color-primary); background: var(--color-primary-soft); transform: translateY(-2px); }
+    .demo-role { font-weight: 700; font-size: 13px; color: var(--color-text); }
+    .demo-email { font-size: 11px; color: var(--color-text-muted); }
+
+    .lp-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--color-text-light); font-size: 12px; }
+    .lp-divider::before, .lp-divider::after { content: ''; flex: 1; height: 1px; background: var(--color-border-soft); }
+
+    .auth-switch { text-align: center; margin-top: 18px; font-size: 14px; color: var(--color-text-muted); }
+
+    /* Footer */
+    .lp-footer { border-top: 1px solid var(--color-border-soft); padding: 30px 0; text-align: center; color: var(--color-text-light); font-size: 13px; }
+
+    /* Blobs */
+    .lp-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; z-index: -1; }
+    .lp-blob.b1 { width: 420px; height: 420px; background: #c7d2fe; top: -120px; right: -80px; }
+    .lp-blob.b2 { width: 360px; height: 360px; background: #fbcfe8; top: 320px; left: -120px; }
+
+    @media (max-width: 900px) {
+      .lp-hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 56px; }
+      .lp-hero h1 { font-size: 40px; }
+      .lp-features, .lp-steps { grid-template-columns: 1fr; }
+      /* Keep the Get started button, hide only the anchor links */
+      .lp-nav-links a:not(.btn) { display: none; }
+      .lp-section-head h2 { font-size: 30px; }
+      .lp-hero-visual { display: none; }   /* mock card is decorative — drop on mobile */
+      .lp-stats { gap: 20px; flex-wrap: wrap; }
+    }
+    @media (max-width: 560px) {
+      .lp-container { padding: 0 18px; }
+      .lp-hero h1 { font-size: 32px; }
+      .lp-hero p.sub { font-size: 16px; }
+      .lp-hero-cta { flex-direction: column; align-items: stretch; }
+      .lp-btn-lg { width: 100%; text-align: center; justify-content: center; }
+      .lp-section { padding: 48px 0; }
+      .lp-section-head h2 { font-size: 25px; }
+      .demo-accounts { grid-template-columns: 1fr; }
+      .lp-auth-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body class="lp" data-page="login">
+  <div class="lp-blob b1"></div>
+  <div class="lp-blob b2"></div>
+
+  <!-- NAV -->
+  <header class="lp-container lp-nav">
+    <div class="lp-brand"><div class="lp-brand-icon">🐍</div>English&nbsp;for&nbsp;<span>Python</span></div>
+    <nav class="lp-nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#modules">Modules</a>
+      <button class="btn btn-primary btn-sm" style="color:#fff" onclick="openAuthModal('login')">Get started</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main class="lp-container lp-hero">
+    <div>
+      <div class="lp-pill">🚀 Reading-based English for IT</div>
+      <h1>Learn IT English through <span class="grad">real Python docs</span></h1>
+      <p class="sub">An immersive trainer where students read authentic documentation, decode real error messages, build technical vocabulary and practise — exactly like a professional developer.</p>
+      <div class="lp-hero-cta">
+        <button class="btn btn-primary lp-btn-lg" style="color:#fff" onclick="openAuthModal('register')">Start learning free →</button>
+        <a href="#how" class="btn btn-secondary lp-btn-lg">See how it works</a>
+      </div>
+      <div class="lp-stats">
+        <div><div class="lp-stat-n">8</div><div class="lp-stat-l">Modules</div></div>
+        <div><div class="lp-stat-n">33</div><div class="lp-stat-l">Units</div></div>
+        <div><div class="lp-stat-n">290+</div><div class="lp-stat-l">Exercises</div></div>
+        <div><div class="lp-stat-n">3</div><div class="lp-stat-l">Levels</div></div>
+      </div>
+    </div>
+
+    <div class="lp-hero-visual">
+      <div class="lp-mock">
+        <div class="lp-mock-bar">
+          <div class="lp-dot" style="background:#ff5f57"></div>
+          <div class="lp-dot" style="background:#febc2e"></div>
+          <div class="lp-dot" style="background:#28c840"></div>
+        </div>
+        <div class="lp-mock-body">
+          <div class="lp-mock-doc">
+            <strong>Strings</strong><br>
+            Strings can be <span class="hl">indexed</span>, with the first
+            <span class="hl">character</span> having index 0:<br><br>
+            <code>word = 'Python'</code><br>
+            <code>word[0]</code> → <code>'P'</code><br>
+            <code>word[-1]</code> → <code>'n'</code>
+          </div>
+          <div class="lp-mock-task">
+            <span class="lp-mock-tag">📑 Text · Detail</span>
+            <div class="lp-mock-q">What does <code>word[-1]</code> return for <code>'Python'</code>?</div>
+            <div class="lp-mock-opt">A &nbsp;'P'</div>
+            <div class="lp-mock-opt correct">B &nbsp;'n' ✓</div>
+            <div class="lp-mock-opt">C &nbsp;'o'</div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-float xp"><div class="lp-float-ico" style="background:#e8e8ff">⚡</div>+20 XP earned</div>
+      <div class="lp-float streak"><div class="lp-float-ico" style="background:#fff4d6">🔥</div>5-day streak</div>
+    </div>
+  </main>
+
+  <!-- FEATURES -->
+  <section class="lp-section" id="features">
+    <div class="lp-container">
+      <div class="lp-section-head">
+        <div class="kicker">Why it works</div>
+        <h2>Everything to learn the language of code</h2>
+        <p>Built on proven reading methodology — Pre-text, Text and Post-text stages — using only authentic documentation from docs.python.org.</p>
+      </div>
+      <div class="lp-features">
+        <div class="lp-feature"><div class="lp-feature-ico ico-indigo">📚</div><h3>Authentic documentation</h3><p>Read the very same Python docs that real developers use — no simplified, made-up textbook texts.</p></div>
+        <div class="lp-feature"><div class="lp-feature-ico ico-violet">🤖</div><h3>AI teacher beside you</h3><p>A virtual tutor answers questions and gives feedback — guiding, never just handing over the answer.</p></div>
+        <div class="lp-feature"><div class="lp-feature-ico ico-pink">📖</div><h3>Personal vocabulary</h3><p>Collect words while you read and master them with flashcards, matching and spaced repetition.</p></div>
+        <div class="lp-feature"><div class="lp-feature-ico ico-green">🎯</div><h3>Three levels</h3><p>Basic, Intermediate and Advanced units mapped to grades 8, 9 and 11 of the curriculum.</p></div>
+        <div class="lp-feature"><div class="lp-feature-ico ico-amber">🏆</div><h3>Gamified progress</h3><p>Earn XP, climb game levels and unlock badges — motivation that keeps students coming back.</p></div>
+        <div class="lp-feature"><div class="lp-feature-ico ico-cyan">👩‍🏫</div><h3>Powerful teacher tools</h3><p>Assign units, track every student, generate unique task variants and printable worksheets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="lp-section" id="how" style="background:var(--gradient-soft)">
+    <div class="lp-container">
+      <div class="lp-section-head">
+        <div class="kicker">The method</div>
+        <h2>A clear path through every unit</h2>
+        <p>Each unit guides students through three research-backed stages of working with a text.</p>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-step-n">1</div><h3>📖 Pre-text</h3><p>Warm-up and prediction tasks activate prior knowledge before the reading is even revealed.</p></div>
+        <div class="lp-step"><div class="lp-step-n">2</div><h3>📑 Text</h3><p>Skimming, scanning and detailed-comprehension exercises build real reading skill on the documentation.</p></div>
+        <div class="lp-step"><div class="lp-step-n">3</div><h3>✍️ Post-text</h3><p>Writing, code and reflection tasks turn new language and concepts into active production.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="lp-section" id="modules">
+    <div class="lp-container">
+      <div class="lp-section-head">
+        <div class="kicker">The course</div>
+        <h2>From “Hello, World” to functions</h2>
+        <p>Eight modules cover the core Python topics of the school curriculum.</p>
+      </div>
+      <div class="lp-modules">
+        <div class="lp-mod-chip"><span class="e">🐍</span> Intro to Python</div>
+        <div class="lp-mod-chip"><span class="e">🔢</span> Getting Started</div>
+        <div class="lp-mod-chip"><span class="e">🔀</span> Making Decisions</div>
+        <div class="lp-mod-chip"><span class="e">🔁</span> Loops</div>
+        <div class="lp-mod-chip"><span class="e">🔤</span> Strings</div>
+        <div class="lp-mod-chip"><span class="e">📋</span> Lists</div>
+        <div class="lp-mod-chip"><span class="e">📊</span> Sorting</div>
+        <div class="lp-mod-chip"><span class="e">⚙️</span> Functions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="lp-section" id="start" style="text-align:center">
+    <div class="lp-container">
+      <div style="max-width:680px;margin:0 auto;background:var(--gradient-brand);border-radius:28px;padding:56px 40px;color:#fff;box-shadow:0 24px 60px rgba(124,58,237,0.32)">
+        <h2 style="font-size:34px;font-weight:800;margin-bottom:12px;color:#fff">Ready to start learning?</h2>
+        <p style="font-size:17px;opacity:.92;margin-bottom:28px;color:#fff">Create a free account or jump in with a demo — it takes less than a minute.</p>
+        <button class="btn lp-btn-lg" style="background:#fff;color:var(--color-primary);border:none" onclick="openAuthModal('register')">Get started — it's free →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay hidden" id="auth-modal">
+    <div class="lp-auth-card" style="position:relative;max-width:460px;width:100%;max-height:92vh;overflow-y:auto">
+      <button class="auth-modal-close" onclick="Utils.hideModal('auth-modal')" aria-label="Close">✕</button>
+
+        <!-- LOGIN -->
+        <div id="login-section">
+          <h2>Welcome back 👋</h2>
+          <p class="subtitle">Sign in and continue your mission.</p>
+
+          <div class="demo-section">
+            <h4>Quick demo access</h4>
+            <div class="demo-accounts">
+              <button class="demo-account-btn" data-email="student@demo.com" data-role="student">
+                <span class="demo-role">👨‍💻 Student</span>
+                <span class="demo-email">student@demo.com</span>
+              </button>
+              <button class="demo-account-btn" data-email="teacher@demo.com" data-role="teacher">
+                <span class="demo-role">👩‍🏫 Teacher</span>
+                <span class="demo-email">teacher@demo.com</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lp-divider">or sign in manually</div>
+
+          <div class="role-toggle">
+            <button class="role-toggle-btn active" data-role="student">👨‍💻 Student</button>
+            <button class="role-toggle-btn" data-role="teacher">👩‍🏫 Teacher</button>
+          </div>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email</label>
+              <input type="email" class="form-input" id="login-email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+            </div>
+            <div id="login-error" style="display:none;color:var(--color-danger);font-size:13px;margin-bottom:12px;padding:8px 12px;background:var(--color-danger-bg);border-radius:8px"></div>
+            <button type="submit" class="btn btn-primary w-full btn-lg" style="color:#fff">Sign In →</button>
+          </form>
+
+          <div class="auth-switch">Don't have an account? <a href="#" id="show-register">Create one</a></div>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="register-section" style="display:none">
+          <h2>Create your account ✨</h2>
+          <p class="subtitle">Join English for Python today.</p>
+
+          <div class="role-toggle">
+            <button class="role-toggle-btn active" data-role="student">👨‍💻 Student</button>
+            <button class="role-toggle-btn" data-role="teacher">👩‍🏫 Teacher</button>
+          </div>
+
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="reg-name" placeholder="Alex Petrov" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="reg-email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-input" id="reg-password" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+            <div class="form-group" id="reg-class-code-group">
+              <label class="form-label">Class Invite Code (from your teacher)</label>
+              <input type="text" class="form-input" id="reg-class-code" placeholder="e.g. ITLAB9A" autocomplete="off" style="text-transform:uppercase">
+              <div style="font-size:12px;color:var(--color-text-muted);margin-top:4px">Leave empty if you don't have a code yet.</div>
+            </div>
+            <div id="register-error" style="display:none;color:var(--color-danger);font-size:13px;margin-bottom:12px;padding:8px 12px;background:var(--color-danger-bg);border-radius:8px"></div>
+            <button type="submit" class="btn btn-primary w-full btn-lg" style="color:#fff">Create Account →</button>
+          </form>
+
+          <div class="auth-switch">Already have an account? <a href="#" id="show-login">Sign in</a></div>
+        </div>
+
+    </div>
+  </div>
+
+  <footer class="lp-footer">English for Python · A reading-based course on real Python documentation · 2026</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-key.js"></script>
+  <script src="config/model.js"></script>
+  <script src="config/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Open the auth modal, optionally on the register or login view
+    function openAuthModal(view) {
+      const loginSec = document.getElementById('login-section');
+      const regSec   = document.getElementById('register-section');
+      if (view === 'register') { loginSec.style.display = 'none'; regSec.style.display = 'block'; }
+      else                     { loginSec.style.display = 'block'; regSec.style.display = 'none'; }
+      Utils.showModal('auth-modal');
+    }
+    // Close when clicking the dark overlay (but not the card)
+    document.getElementById('auth-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'auth-modal') Utils.hideModal('auth-modal');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc \"/Users/galiyabanu/Downloads/English_for_Python_Modules_0-3.docx\" -o /tmp/modules_0_3.md --track-changes=all)",
+      "Bash(pandoc \"/Users/galiyabanu/Downloads/English_for_Python_Modules_0-3.docx\" -t plain)",
+      "Bash(pandoc \"/Users/galiyabanu/Downloads/English_for_Python_Modules_4-7.docx\" -t plain)",
+      "Bash(python3 -c \"import zipfile; z = zipfile.ZipFile\\('/Users/galiyabanu/Downloads/English_for_Python_Modules_0-3.docx'\\); print\\(z.namelist\\(\\)\\)\")"
+    ]
+  }
+}

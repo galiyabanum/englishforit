@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT English Trainer — My Vocabulary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="css/vocabulary.css">
+  <style>
+    /* Flashcard styles */
+    .fc-card { width:100%;height:220px;perspective:1000px;cursor:pointer;margin-bottom:16px; }
+    .fc-inner { width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.5s ease; }
+    .fc-card.fc-flipped .fc-inner { transform:rotateY(180deg); }
+    .fc-face { position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:2px solid var(--color-border);box-shadow:var(--shadow-md); }
+    .fc-front { background:white; }
+    .fc-back { background:linear-gradient(135deg,#f0f4ff,#f8f0ff);border-color:var(--color-primary);transform:rotateY(180deg); }
+    .fc-label { font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--color-text-light);margin-bottom:8px; }
+    .fc-word { font-size:36px;font-weight:700;color:var(--color-text);text-align:center;margin-bottom:8px; }
+    .fc-definition { font-size:16px;color:var(--color-text);text-align:center;line-height:1.5;margin-bottom:8px;font-weight:500; }
+    .fc-example { font-size:12px;color:var(--color-text-muted);font-style:italic;text-align:center;padding:4px 12px;background:rgba(255,255,255,0.6);border-radius:6px; }
+    .fc-click-hint { font-size:11px;color:var(--color-text-light);margin-top:8px; }
+    .fc-module-tag { position:absolute;bottom:12px;right:12px; }
+    .fc-info-btn { position:absolute;top:12px;right:12px;background:var(--color-primary-light);border:1px solid #b6d4f7;color:var(--color-primary);border-radius:20px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--font-sans);font-weight:600;transition:all 0.15s; }
+    .fc-info-btn:hover { background:var(--color-primary);color:white; }
+    .fc-translation-popup { position:absolute;top:40px;right:12px;background:white;border:1px solid var(--color-border);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--color-text);box-shadow:var(--shadow-sm);z-index:10; }
+
+    /* Match game */
+    .match-game-grid { display:grid;grid-template-columns:1fr 24px 1fr;gap:12px;align-items:start; }
+    .match-col-header { font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--color-text-muted);margin-bottom:8px; }
+    .match-col-items { display:flex;flex-direction:column;gap:8px; }
+    .match-item-card { display:flex;align-items:center;gap:8px;padding:10px 14px;background:white;border:2px solid var(--color-border);border-radius:10px;font-size:13px;cursor:pointer;transition:all 0.15s;line-height:1.4;user-select:none; }
+    .match-item-card:hover { border-color:var(--color-primary);background:var(--color-primary-soft); }
+    .match-item-card.selected { border-color:var(--color-primary);background:var(--color-primary-light);font-weight:600;transform:scale(1.02); }
+    .match-item-card.paired { border-color:#8250df;background:#faf5ff; }
+    .match-item-card.matched { border-color:var(--color-success);background:var(--color-success-bg);color:var(--color-success);font-weight:600; }
+    .match-item-card.wrong { border-color:var(--color-danger);background:var(--color-danger-bg);color:var(--color-danger); }
+    .match-pair-num { flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#8250df;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center; }
+    .match-item-card.matched .match-pair-num { background:var(--color-success); }
+    .match-item-card.wrong .match-pair-num { background:var(--color-danger); }
+    /* Paired rows — term + definition together */
+    .vmatch-pairs { display:flex;flex-direction:column;gap:8px; }
+    .vmatch-pair-row { display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--color-purple);background:var(--color-purple-bg);border-radius:12px;cursor:pointer;transition:all .15s; }
+    .vmatch-pair-row:hover { box-shadow:var(--shadow-sm); }
+    .vmatch-pair-row.correct { border-color:var(--color-success);background:var(--color-success-bg);cursor:default; }
+    .vmatch-pair-row.incorrect { border-color:var(--color-danger);background:var(--color-danger-bg);cursor:default; }
+    .vmatch-badge { flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--color-purple);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center; }
+    .vmatch-pair-row.correct .vmatch-badge { background:var(--color-success); }
+    .vmatch-pair-row.incorrect .vmatch-badge { background:var(--color-danger); }
+    .vmatch-term { font-weight:600;font-size:13px;color:var(--color-text);flex-shrink:0; }
+    .vmatch-link { color:var(--color-text-light); }
+    .vmatch-def { font-size:13px;color:var(--color-text-muted);flex:1;line-height:1.4; }
+    .vmatch-x { color:var(--color-text-light);font-size:12px;opacity:.6; }
+    .vmatch-pair-row:hover .vmatch-x { opacity:1;color:var(--color-danger); }
+    .mastery-badge { display:inline-block;padding:3px 10px;border-radius:11px;font-size:11px;font-weight:600;white-space:nowrap; }
+
+    /* Context test */
+    .test-options-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .test-option-btn { display:flex;align-items:center;gap:12px;padding:14px 16px;background:white;border:2px solid var(--color-border);border-radius:12px;cursor:pointer;font-family:var(--font-sans);text-align:left;transition:all 0.15s; }
+    .test-option-btn:hover:not(:disabled) { border-color:var(--color-primary);background:var(--color-primary-soft);transform:translateY(-1px); }
+    .test-option-btn.correct { border-color:var(--color-success);background:var(--color-success-bg); }
+    .test-option-btn.incorrect { border-color:var(--color-danger);background:var(--color-danger-bg); }
+    .test-option-letter { width:28px;height:28px;border-radius:50%;background:var(--color-surface-alt);border:2px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--color-text-muted); }
+    .test-option-btn:hover .test-option-letter { background:var(--color-primary);color:white;border-color:var(--color-primary); }
+    .test-option-text { font-size:15px;font-weight:600;color:var(--color-text); }
+
+    @keyframes shake {
+      0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+    }
+  </style>
+</head>
+<body data-page="vocab">
+
+  <nav class="navbar">
+    <a href="student.html" class="navbar-brand">
+      <div class="brand-icon">IT</div>
+      IT English Trainer
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="student.html">🏠 Dashboard</a></li>
+      <li><a href="vocabulary.html" class="active">📖 Vocabulary</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <span id="nav-user-name" class="text-sm text-muted"></span>
+      <div class="user-avatar"></div>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="vocab-page">
+    <div class="vocab-header">
+      <div>
+        <h1 style="margin-bottom:4px">My Vocabulary</h1>
+        <p class="text-muted text-sm">Personal IT English dictionary with spaced repetition</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="badge badge-warning" style="font-size:13px;padding:6px 12px">
+          📅 <span id="vocab-due">0</span> due today
+        </span>
+        <button class="btn btn-primary btn-sm" onclick="openAddWordModal()">+ Add Word</button>
+        <a href="student.html" class="btn btn-secondary btn-sm">← Dashboard</a>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="vocab-stats-row">
+      <div class="stat-card"><div class="stat-value" id="vocab-total">0</div><div class="stat-label">Total Words</div></div>
+      <div class="stat-card"><div class="stat-value" id="vocab-new" style="color:var(--color-primary)">0</div><div class="stat-label">New</div></div>
+      <div class="stat-card"><div class="stat-value" id="vocab-learning" style="color:var(--color-warning)">0</div><div class="stat-label">Learning</div></div>
+      <div class="stat-card"><div class="stat-value" id="vocab-mastered" style="color:var(--color-success)">0</div><div class="stat-label">Mastered</div></div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div style="margin-bottom:16px">
+      <div class="tabs" id="vocab-filter-tabs">
+        <button class="tab-btn active" data-filter="all">📚 All Words</button>
+        <button class="tab-btn" data-filter="favorites">⭐ Favourites</button>
+        <div id="topic-tabs-area" style="display:contents"></div>
+      </div>
+    </div>
+
+    <!-- Study Mode Cards -->
+    <div class="vocab-modes" style="margin-bottom:20px">
+      <div class="mode-card active" data-mode="list">
+        <div class="mode-card-icon">📋</div>
+        <div class="mode-card-name">Word List</div>
+        <div class="mode-card-desc">Browse & sort</div>
+      </div>
+      <div class="mode-card" data-mode="flashcard">
+        <div class="mode-card-icon">🃏</div>
+        <div class="mode-card-name">Flashcards</div>
+        <div class="mode-card-desc">Term → Definition</div>
+      </div>
+      <div class="mode-card" data-mode="match">
+        <div class="mode-card-icon">🔗</div>
+        <div class="mode-card-name">Match Game</div>
+        <div class="mode-card-desc">Match term & def</div>
+      </div>
+      <div class="mode-card" data-mode="test">
+        <div class="mode-card-icon">🎯</div>
+        <div class="mode-card-name">Context Test</div>
+        <div class="mode-card-desc">Fill-in-the-blank</div>
+      </div>
+    </div>
+
+    <!-- Study Area -->
+    <div class="card">
+      <div class="card-body" id="study-area" style="min-height:300px">
+        <div style="text-align:center;padding:60px;color:var(--color-text-muted)">
+          <div class="loading-spinner" style="margin:0 auto 12px"></div>
+          Loading vocabulary...
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.vocab-page -->
+
+  <!-- Add Custom Word Modal -->
+  <div class="modal-overlay hidden" id="modal-add-word" style="z-index:9999">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-header">
+        <h3>➕ Add Custom Word</h3>
+        <button class="btn btn-ghost btn-icon" onclick="Utils.hideModal('modal-add-word')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Word / Term <span style="color:var(--color-danger)">*</span></label>
+          <input type="text" class="form-input" id="add-word-word" placeholder="e.g. repository" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">English Definition</label>
+          <input type="text" class="form-input" id="add-word-def" placeholder="e.g. A storage location for code or packages">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Russian Translation</label>
+          <input type="text" class="form-input" id="add-word-ru" placeholder="e.g. репозиторий">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Example sentence (optional)</label>
+          <input type="text" class="form-input" id="add-word-example" placeholder="e.g. Push your code to the repository.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Group</label>
+          <select class="form-select" id="add-word-group" onchange="document.getElementById('add-word-newgroup').style.display = this.value === '__new__' ? 'block' : 'none'">
+          </select>
+          <input type="text" class="form-input" id="add-word-newgroup" placeholder="Name your new group, e.g. My IT words"
+            style="display:none;margin-top:8px" autocomplete="off">
+        </div>
+        <div id="add-word-msg" style="display:none;font-size:13px;padding:8px 12px;border-radius:8px;margin-top:4px"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="Utils.hideModal('modal-add-word')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitAddWord()">Add to Vocabulary</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-key.js"></script>
+  <script src="config/model.js"></script>
+  <script src="config/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function openAddWordModal() {
+      ['add-word-word','add-word-def','add-word-ru','add-word-example','add-word-newgroup'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      // Build the group dropdown: course modules + existing custom groups + "create new"
+      const user = Auth.getCurrentUser();
+      const groups = new Set();
+      (CourseData.MODULES || []).forEach(m => groups.add(m.title));
+      VocabSystem.getWords(user?.id || '').forEach(w => { if (w.moduleName) groups.add(w.moduleName); });
+      const sel = document.getElementById('add-word-group');
+      if (sel) {
+        sel.innerHTML =
+          [...groups].map(g => `<option value="${g.replace(/"/g,'')}">${g}</option>`).join('') +
+          '<option value="__new__">➕ Create new group…</option>';
+      }
+      const ng = document.getElementById('add-word-newgroup');
+      if (ng) ng.style.display = 'none';
+      const msg = document.getElementById('add-word-msg');
+      if (msg) msg.style.display = 'none';
+      Utils.showModal('modal-add-word');
+      setTimeout(() => document.getElementById('add-word-word')?.focus(), 100);
+    }
+
+    function submitAddWord() {
+      const word    = document.getElementById('add-word-word')?.value.trim();
+      const def     = document.getElementById('add-word-def')?.value.trim();
+      const ru      = document.getElementById('add-word-ru')?.value.trim();
+      const example = document.getElementById('add-word-example')?.value.trim();
+      const msg     = document.getElementById('add-word-msg');
+
+      if (!word) {
+        if (msg) { msg.textContent = '❌ Word is required.'; msg.style.display = 'block'; msg.style.background = 'var(--color-danger-bg)'; msg.style.color = 'var(--color-danger)'; }
+        return;
+      }
+
+      const user = Auth.getCurrentUser();
+      if (!user) return;
+
+      // Resolve the chosen group
+      let groupVal = document.getElementById('add-word-group')?.value || 'My Words';
+      if (groupVal === '__new__') {
+        groupVal = document.getElementById('add-word-newgroup')?.value.trim() || 'My Words';
+      }
+      const courseMod = (CourseData.MODULES || []).find(m => m.title === groupVal);
+
+      const added = VocabSystem.addWord(user.id, {
+        word, definition_en: def, translation_ru: ru, example, source: 'custom',
+        moduleId: courseMod ? courseMod.id : 'grp_' + groupVal.toLowerCase().replace(/\s+/g,'_'),
+        moduleName: groupVal
+      });
+      if (added) {
+        Utils.hideModal('modal-add-word');
+        // Refresh vocab stats + list
+        const stats = VocabSystem.getStats(user.id);
+        Utils.setText('#vocab-total', stats.total);
+        Utils.setText('#vocab-new', stats.new);
+        Utils.setText('#vocab-learning', stats.learning);
+        Utils.setText('#vocab-mastered', stats.mastered);
+        Utils.setText('#vocab-due', stats.due);
+        // Re-render current view
+        const words = VocabSystem.getFilteredWords(user.id, 'all');
+        VocabSystem.renderWordList('study-area', words, user.id);
+      }
+    }
+  </script>
+</body>
+</html>

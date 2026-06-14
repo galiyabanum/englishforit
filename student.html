@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT English Trainer — Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="css/vocabulary.css">
+</head>
+<body data-page="student">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="student.html" class="navbar-brand">
+      <div class="brand-icon">IT</div>
+      IT English Trainer
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="#" data-page="dashboard" class="active sidebar-nav-link">🏠 Dashboard</a></li>
+      <li><a href="#" data-page="modules" class="sidebar-nav-link">📚 Modules</a></li>
+      <li><a href="vocabulary.html">📖 Vocabulary</a></li>
+      <li><a href="#" data-page="assignments" class="sidebar-nav-link">📋 Assignments</a></li>
+      <li><a href="#" data-page="progress" class="sidebar-nav-link">📊 Progress</a></li>
+      <li><a href="#" data-page="profile" class="sidebar-nav-link">👤 Profile</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <span id="nav-user-name" class="text-sm text-muted"></span>
+      <div class="user-avatar" title="My Profile" style="cursor:pointer" onclick="document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));document.getElementById('page-profile')?.classList.add('active');document.querySelectorAll('a[data-page]').forEach(a=>a.classList.remove('active'));document.querySelectorAll('a[data-page=profile]').forEach(a=>a.classList.add('active'))"></div>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="student-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Level badge -->
+      <div class="sidebar-level">
+        <div class="sidebar-level-label">Your Level</div>
+        <div class="sidebar-level-name" id="level-name">🟢 Beginner Developer</div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar" style="width:20%"></div></div>
+        <div class="xp-label" id="xp-label">0 / 400 XP</div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Navigation</div>
+        <ul class="sidebar-nav">
+          <li><a href="#" data-page="dashboard" class="active" id="sidebar-dashboard-link"><span class="nav-icon">🏠</span>Dashboard</a></li>
+          <li><a href="#" data-page="modules" id="sidebar-modules-link"><span class="nav-icon">📚</span>My Modules</a></li>
+          <li><a href="vocabulary.html"><span class="nav-icon">📖</span>Vocabulary</a></li>
+          <li><a href="#" data-page="assignments"><span class="nav-icon">📋</span>Assignments</a></li>
+          <li><a href="#" data-page="progress"><span class="nav-icon">📊</span>My Progress</a></li>
+          <li><a href="#" data-page="badges"><span class="nav-icon">🏆</span>Badges</a></li>
+          <li><a href="#" data-page="profile"><span class="nav-icon">👤</span>My Profile</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section" style="margin-top:auto;border-top:1px solid var(--color-border-soft)">
+        <div style="padding:12px 8px;font-size:12px;color:var(--color-text-muted)">
+          Signed in as:<br>
+          <strong id="user-display-name"></strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="student-main">
+
+      <!-- DASHBOARD PAGE -->
+      <div class="content-page active" id="page-dashboard">
+        <!-- Welcome banner -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, <span id="welcome-name">Student</span>! 👋</h2>
+            <p>Ready to practise real IT English? Your next mission is waiting.</p>
+          </div>
+          <div class="welcome-streak">
+            <div class="streak-icon">🔥</div>
+            <div class="streak-info">
+              <div class="streak-count" id="streak-count">0</div>
+              <div class="streak-label">day streak</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-tasks">0</div>
+            <div class="stat-label">Tasks Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-accuracy">0%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-streak">0 days</div>
+            <div class="stat-label">Current Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-vocab">0</div>
+            <div class="stat-label">Words Learned</div>
+          </div>
+        </div>
+
+        <!-- Missions -->
+        <div class="section-header">
+          <h2 class="section-title">🚀 My Missions</h2>
+          <a href="#" data-page="modules" class="btn btn-secondary btn-sm sidebar-nav-link">View All Modules →</a>
+        </div>
+        <div class="missions-grid" id="missions-grid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Vocabulary preview -->
+        <div class="section-header">
+          <h2 class="section-title">📖 Recent Vocabulary</h2>
+          <a href="vocabulary.html" class="btn btn-secondary btn-sm">Open Vocabulary →</a>
+        </div>
+        <div class="vocab-preview" id="vocab-preview">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- MODULES PAGE -->
+      <div class="content-page" id="page-modules">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2 class="section-title">📚 Learning Modules</h2>
+          <span class="badge badge-primary">4 Modules Available</span>
+        </div>
+        <div class="module-list" id="modules-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- PROGRESS PAGE -->
+      <div class="content-page" id="page-progress">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2 class="section-title">📊 My Progress</h2>
+        </div>
+
+        <div class="quick-stats" style="margin-bottom:24px">
+          <div class="stat-card"><div class="stat-value" id="progress-total">0</div><div class="stat-label">Tasks Done</div></div>
+          <div class="stat-card"><div class="stat-value" id="progress-accuracy">0%</div><div class="stat-label">Accuracy</div></div>
+          <div class="stat-card"><div class="stat-value" id="progress-lessons">0</div><div class="stat-label">Lessons Done</div></div>
+        </div>
+
+        <div class="progress-charts">
+          <div class="chart-card">
+            <div class="card-header"><h4>Weekly Activity</h4></div>
+            <div class="chart-placeholder">
+              <div class="chart-bars" id="weekly-bars"></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-light)">
+                <span>Tasks completed per day</span>
+                <span>Last 7 days</span>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="card-header"><h4>Skills</h4></div>
+            <div class="skills-list" id="skills-list"></div>
+          </div>
+        </div>
+
+        <!-- My Stats -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header"><h4>My Stats</h4></div>
+          <div class="card-body">
+            <div class="grid-2" style="gap:12px" id="progress-mystats"><!-- Rendered by JS --></div>
+          </div>
+        </div>
+
+        <!-- Module progress breakdown -->
+        <div class="card">
+          <div class="card-header"><h4>Module Progress</h4></div>
+          <div class="card-body" id="module-progress-breakdown">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- BADGES PAGE -->
+      <div class="content-page" id="page-badges">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2 class="section-title">🏆 My Badges</h2>
+        </div>
+        <div id="badges-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- ASSIGNMENTS PAGE -->
+      <div class="content-page" id="page-assignments">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2 class="section-title">📋 My Assignments</h2>
+        </div>
+        <!-- Teacher recommendations banner -->
+        <div id="student-recommendations-banner"></div>
+        <!-- Assigned tasks list -->
+        <div id="student-assignments-list"></div>
+      </div>
+
+      <!-- PROFILE PAGE — content injected by renderProfilePage() in app.js -->
+      <div class="content-page" id="page-profile">
+        <div style="text-align:center;padding:60px;color:var(--color-text-muted)">
+          <div class="loading-spinner" style="margin:0 auto 12px"></div>Loading profile...
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-key.js"></script>
+  <script src="config/model.js"></script>
+  <script src="config/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Fix sidebar nav + content page switching for both navbar and sidebar
+    document.addEventListener('DOMContentLoaded', () => {
+      // Extend to all nav links with data-page
+      document.querySelectorAll('[data-page]').forEach(link => {
+        if (link.tagName === 'A') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.dataset.page;
+            document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${page}`)?.classList.add('active');
+            document.querySelectorAll('a[data-page]').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll(`a[data-page="${page}"]`).forEach(a => a.classList.add('active'));
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

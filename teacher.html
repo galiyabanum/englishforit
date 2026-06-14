@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT English Trainer — Teacher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="css/vocabulary.css">
+</head>
+<body data-page="teacher">
+
+  <nav class="navbar">
+    <a href="teacher.html" class="navbar-brand">
+      <div class="brand-icon">IT</div>
+      IT English Trainer
+    </a>
+    <div class="navbar-actions">
+      <span class="badge badge-purple">👩‍🏫 Teacher</span>
+      <span id="teacher-name" class="text-sm text-muted" style="margin-left:8px"></span>
+      <div class="user-avatar" id="teacher-avatar"></div>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="teacher-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Teacher Tools</div>
+        <ul class="sidebar-nav">
+          <li><a href="#" data-page="modules" class="active"><span class="nav-icon">📚</span>Modules</a></li>
+          <li><a href="#" data-page="students"><span class="nav-icon">👥</span>My Students</a></li>
+          <li><a href="#" data-page="assignments"><span class="nav-icon">📋</span>Assignments</a></li>
+          <li><a href="#" data-page="worksheets"><span class="nav-icon">📄</span>Worksheets</a></li>
+          <li><a href="#" data-page="generate"><span class="nav-icon">🤖</span>Generate Tasks</a></li>
+          <li><a href="#" data-page="profile"><span class="nav-icon">👤</span>My Profile</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="teacher-main">
+
+      <!-- MODULES -->
+      <div class="teacher-page active" id="page-modules">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>📚 Course Modules</h2>
+          <span class="text-muted text-sm">Browse all available modules and lessons</span>
+        </div>
+        <div id="teacher-modules-list"></div>
+      </div>
+
+      <!-- MY STUDENTS -->
+      <div class="teacher-page" id="page-students">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>👥 My Students</h2>
+          <button class="btn btn-primary" onclick="TeacherDashboard.showCreateClassModal()">+ Create Class</button>
+        </div>
+        <div id="students-container"></div>
+      </div>
+
+      <!-- ASSIGNMENTS -->
+      <div class="teacher-page" id="page-assignments">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>Assignments</h2>
+          <span class="text-muted text-sm">Assign units to students and classes</span>
+        </div>
+        <div id="assignments-container"></div>
+      </div>
+
+      <!-- ANALYTICS (kept for internal links) -->
+      <div class="teacher-page" id="page-analytics">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>Class Analytics</h2>
+        </div>
+        <div id="analytics-container"></div>
+      </div>
+
+      <!-- TEACHER PROFILE -->
+      <div class="teacher-page" id="page-profile">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>👤 My Profile</h2>
+        </div>
+        <div id="teacher-profile-container"></div>
+      </div>
+
+      <!-- WORKSHEETS -->
+      <div class="teacher-page" id="page-worksheets">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>Worksheets</h2>
+          <span class="text-muted text-sm">Generate printable PDF/Word worksheets</span>
+        </div>
+        <div id="worksheets-container"></div>
+      </div>
+
+      <!-- GENERATE TASKS -->
+      <div class="teacher-page" id="page-generate">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2>AI Task Generator</h2>
+        </div>
+        <div id="generate-container"></div>
+      </div>
+
+    </main>
+  </div>
+
+
+  <!-- Modal: Edit Assignment -->
+  <!-- Modal: Create Class -->
+  <div class="modal-overlay hidden" id="modal-create-class">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create New Class</h3>
+        <button class="btn btn-ghost btn-icon" onclick="Utils.hideModal('modal-create-class')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Class Title</label>
+          <input type="text" class="form-input" id="new-class-title" placeholder="e.g. Class 9A — English for Python">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Grade / Year</label>
+          <input type="text" class="form-input" id="new-class-grade" placeholder="e.g. 8, 9, 11">
+        </div>
+        <div class="alert alert-info" style="margin-top:12px">
+          <span class="alert-icon">ℹ️</span>
+          <span>An invite code will be generated automatically. Share it with students so they can join your class.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="Utils.hideModal('modal-create-class')">Cancel</button>
+        <button class="btn btn-primary" onclick="TeacherDashboard.createClass()">Create Class</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-edit-assignment">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-header">
+        <h3>Edit Assignment</h3>
+        <button class="btn btn-ghost btn-icon" onclick="Utils.hideModal('modal-edit-assignment')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Target Level</label>
+          <select class="form-select" id="edit-assign-class"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Module</label>
+          <select class="form-select" id="edit-assign-module"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mode</label>
+          <select class="form-select" id="edit-assign-mode">
+            <option value="uniform">Uniform (same tasks for all)</option>
+            <option value="individual">Individual (AI-generated per student)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deadline</label>
+          <input type="date" class="form-input" id="edit-assign-deadline">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Instructions for students</label>
+          <textarea class="form-textarea" id="edit-assign-instructions" rows="3" placeholder="Any additional instructions..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between">
+        <button class="btn btn-danger btn-sm" onclick="TeacherDashboard.deleteAssignment(TeacherDashboard._editAssignmentId);Utils.hideModal('modal-edit-assignment')">🗑 Delete</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" onclick="Utils.hideModal('modal-edit-assignment')">Cancel</button>
+          <button class="btn btn-primary" onclick="TeacherDashboard.saveEditAssignment()">💾 Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Student Detail -->
+  <div class="modal-overlay hidden" id="modal-student-detail">
+    <div class="modal" style="max-width:760px;max-height:90vh;display:flex;flex-direction:column">
+      <div class="modal-header" style="flex-shrink:0">
+        <h3>Student Profile</h3>
+        <button class="btn btn-ghost btn-icon" onclick="Utils.hideModal('modal-student-detail')">✕</button>
+      </div>
+
+      <!-- Student header -->
+      <div id="sd-header" style="padding:16px 24px;border-bottom:1px solid var(--color-border-soft);flex-shrink:0"></div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:4px;padding:12px 24px 0;border-bottom:1px solid var(--color-border-soft);flex-shrink:0">
+        <button class="tab-btn sd-tab-btn active" data-tab="overview" onclick="TeacherDashboard.sdSwitchTab('overview')">📊 Overview</button>
+        <button class="tab-btn sd-tab-btn" data-tab="modules" onclick="TeacherDashboard.sdSwitchTab('modules')">📚 Module Progress</button>
+        <button class="tab-btn sd-tab-btn" data-tab="history" onclick="TeacherDashboard.sdSwitchTab('history')">📋 Task History</button>
+        <button class="tab-btn sd-tab-btn" data-tab="vocab" onclick="TeacherDashboard.sdSwitchTab('vocab')">📖 Vocabulary</button>
+      </div>
+
+      <!-- Tab bodies -->
+      <div style="overflow-y:auto;flex:1;padding:20px 24px">
+
+        <!-- Overview tab -->
+        <div class="sd-tab-content" data-tab="overview">
+          <div id="sd-rec-area">
+            <p class="text-muted text-sm" style="margin-bottom:16px">Generate a personalised AI recommendation for this student based on their performance data.</p>
+          </div>
+
+          <!-- Recommendation target selector -->
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px">
+            <div class="form-group" style="margin:0;min-width:180px">
+              <label class="form-label">Recommendation type</label>
+              <select class="form-select" id="rec-target-type" onchange="
+                document.getElementById('rec-lesson-group').style.display = this.value === 'lesson' ? 'block' : 'none'
+              ">
+                <option value="general">💬 General</option>
+                <option value="lesson">📖 For specific lesson</option>
+              </select>
+            </div>
+            <div class="form-group" id="rec-lesson-group" style="margin:0;display:none;min-width:220px">
+              <label class="form-label">Lesson</label>
+              <select class="form-select" id="rec-target-lesson">
+                <option value="">-- Select lesson --</option>
+                <!-- Populated by TeacherDashboard.viewStudent -->
+              </select>
+            </div>
+            <button class="btn btn-primary" id="sd-gen-rec-btn" onclick="TeacherDashboard.generateStudentRec()">🤖 Generate AI Recommendation</button>
+          </div>
+        </div>
+
+        <!-- Modules tab -->
+        <div class="sd-tab-content hidden" data-tab="modules">
+          <div id="sd-modules"></div>
+        </div>
+
+        <!-- History tab -->
+        <div class="sd-tab-content hidden" data-tab="history">
+          <div id="sd-history"></div>
+        </div>
+
+        <!-- Vocab tab -->
+        <div class="sd-tab-content hidden" data-tab="vocab">
+          <div id="sd-vocab"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-key.js"></script>
+  <script src="config/model.js"></script>
+  <script src="config/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { TeacherDashboard.init(); });
+  </script>
+</body>
+</html>

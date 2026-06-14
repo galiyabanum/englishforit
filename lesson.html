@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT English Trainer — Lesson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/lesson.css">
+</head>
+<body data-page="lesson">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="student.html" class="navbar-brand">
+      <div class="brand-icon">IT</div>
+      IT English Trainer
+    </a>
+    <div style="flex:1;display:flex;align-items:center;gap:12px;margin-left:16px">
+      <div id="lesson-progress-nav" style="flex:1;max-width:300px">
+        <div style="font-size:11px;color:var(--color-text-muted);margin-bottom:4px" id="lesson-title-nav">Loading lesson...</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="lesson-progress-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="navbar-actions">
+      <span id="nav-user-name" class="text-sm text-muted"></span>
+      <div class="user-avatar"></div>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- 3-Panel Layout: Left=AI+Vocab, Center=Doc, Right=Tasks -->
+  <div class="lesson-layout" id="lesson-layout">
+
+    <!-- LEFT: AI Teacher + Vocabulary -->
+    <div class="ai-panel">
+      <div class="ai-panel-tabs">
+        <button class="ai-panel-tab active" data-tab="chat">🤖 AI Teacher</button>
+        <button class="ai-panel-tab" data-tab="vocab">📖 Vocabulary</button>
+      </div>
+
+      <div class="ai-panel-content">
+
+        <!-- Chat Section -->
+        <div class="ai-panel-section active" id="ai-section-chat">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg ai">
+              <div class="chat-avatar ai">🤖</div>
+              <div class="chat-bubble">
+                Hi! I'm Doc, your virtual IT teacher. 👋<br><br>
+                I can help you understand the documentation and the task — but I won't give you the direct answer! Ask me anything: about a word, a command, or why the task matters.
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask the teacher...">
+            <button class="btn btn-primary btn-sm" id="chat-send-btn">Send</button>
+          </div>
+        </div>
+
+        <!-- Vocabulary Section -->
+        <div class="ai-panel-section" id="ai-section-vocab">
+          <div class="vocab-panel">
+            <p style="font-size:12px;color:var(--color-text-muted);margin-bottom:12px">
+              Key vocabulary for this lesson. Hover over underlined words in the documentation to see definitions.
+            </p>
+            <div id="vocab-panel-words"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESIZABLE CENTER+RIGHT area -->
+    <div class="lesson-content-area" id="lesson-content-area">
+
+      <!-- CENTER: Documentation Viewer -->
+      <div class="doc-panel" id="doc-panel">
+        <div class="doc-panel-header" id="doc-panel-header">
+          <div class="doc-tabs">
+            <div class="doc-tab active">
+              <span class="doc-tab-icon">📄</span>
+              Loading documentation...
+            </div>
+          </div>
+        </div>
+        <div class="doc-panel-body" id="doc-panel-body">
+          <div style="padding:40px;text-align:center;color:var(--color-text-muted)">
+            <div class="loading-spinner" style="margin:0 auto 12px"></div>
+            Loading documentation...
+          </div>
+        </div>
+      </div>
+
+      <!-- Draggable Divider -->
+      <div class="resize-handle" id="resize-handle" title="Drag to resize">
+        <div class="resize-handle-bar"></div>
+      </div>
+
+      <!-- RIGHT: Task Panel -->
+      <div class="task-panel" id="task-panel">
+        <div class="task-panel-header">
+          <div class="lesson-breadcrumb" id="lesson-breadcrumb">
+            <a href="student.html">Dashboard</a> <span>›</span> <span>Lesson</span>
+          </div>
+          <div class="stage-flow" id="stage-flow"></div>
+          <div class="task-counter">
+            <span class="task-counter-text" id="task-counter-text">Task 1 of 1</span>
+            <div class="task-dots" id="task-dots"></div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="task-progress-bar" style="width:0%"></div></div>
+        </div>
+
+        <div class="task-panel-body" id="task-panel-body">
+          <div style="padding:40px 20px;text-align:center;color:var(--color-text-muted)">
+            <div class="loading-spinner" style="margin:0 auto 12px"></div>
+            Loading task...
+          </div>
+        </div>
+
+        <div class="task-actions" id="task-actions"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config/api-key.js"></script>
+  <script src="config/model.js"></script>
+  <script src="config/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    /* --- Resizable panel divider --- */
+    (function() {
+      const handle = document.getElementById('resize-handle');
+      const docPanel = document.getElementById('doc-panel');
+      const taskPanel = document.getElementById('task-panel');
+      const contentArea = document.getElementById('lesson-content-area');
+      let dragging = false, startX = 0, startDocW = 0;
+
+      handle.addEventListener('mousedown', (e) => {
+        dragging = true;
+        startX = e.clientX;
+        startDocW = docPanel.offsetWidth;
+        document.body.style.cursor = 'col-resize';
+        document.body.style.userSelect = 'none';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const delta = e.clientX - startX;
+        const total = contentArea.offsetWidth - handle.offsetWidth;
+        const newDocW = Math.max(200, Math.min(startDocW + delta, total - 200));
+        docPanel.style.flex = 'none';
+        docPanel.style.width = newDocW + 'px';
+        taskPanel.style.flex = '1';
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (dragging) {
+          dragging = false;
+          document.body.style.cursor = '';
+          document.body.style.userSelect = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
