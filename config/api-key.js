@@ -1,13 +1,17 @@
 /**
- * OpenRouter API Key Configuration
- * IT English Trainer — Educational Platform
+ * OpenRouter configuration — English for Python
  *
- * IMPORTANT: Keep this file secure. Do not share or commit to public repositories.
+ * The API key is NO LONGER stored here. It lives only in a Vercel
+ * Environment Variable (OPENROUTER_API_KEY) and is used server-side by the
+ * serverless function at /api/ai. The browser never sees the key.
+ *
+ * This file now only keeps the base URL (and an OPTIONAL local key for
+ * offline development — leave it empty in any committed/public version).
  */
 
-const OPENROUTER_API_KEY = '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';
+const OPENROUTER_API_KEY = '';                       // keep EMPTY in the repo
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 
-// Make globally available
+// Make globally available (empty key => the app uses the /api/ai proxy)
 window.OPENROUTER_API_KEY = OPENROUTER_API_KEY;
 window.OPENROUTER_BASE_URL = OPENROUTER_BASE_URL;

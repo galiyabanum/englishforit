@@ -6,29 +6,44 @@ window.AIAgent = {
 
   conversationHistory: [],
 
-  /* --- Core API call --- */
+  /* --- Core API call ---
+     Goes through our own serverless proxy (/api/ai) so the OpenRouter
+     key stays on the server and is never shipped to the browser.
+     Falls back to a direct call only if a local key is present
+     (handy for offline/local development without `vercel dev`). */
   async call(messages, systemPrompt) {
     const allMessages = [
       { role: 'system', content: systemPrompt || window.AI_CONFIG.teacherPersona },
       ...messages
     ];
+    const payload = {
+      model: window.AI_CONFIG.model,
+      messages: allMessages,
+      max_tokens: window.AI_CONFIG.maxTokens,
+      temperature: window.AI_CONFIG.temperature
+    };
 
     try {
-      const response = await fetch(`${window.OPENROUTER_BASE_URL}/chat/completions`, {
+      let response = await fetch('/api/ai', {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${window.OPENROUTER_API_KEY}`,
-          'Content-Type': 'application/json',
-          'HTTP-Referer': window.location.origin || 'http://localhost',
-          'X-Title': 'IT English Trainer'
-        },
-        body: JSON.stringify({
-          model: window.AI_CONFIG.model,
-          messages: allMessages,
-          max_tokens: window.AI_CONFIG.maxTokens,
-          temperature: window.AI_CONFIG.temperature
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
+
+      // Local dev without the serverless function: fall back to a direct
+      // call only if a key happens to be available in the browser.
+      if (response.status === 404 && window.OPENROUTER_API_KEY) {
+        response = await fetch(`${window.OPENROUTER_BASE_URL}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${window.OPENROUTER_API_KEY}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': window.location.origin || 'http://localhost',
+            'X-Title': 'English for Python'
+          },
+          body: JSON.stringify(payload)
+        });
+      }
 
       if (!response.ok) {
         const err = await response.json().catch(() => ({}));
